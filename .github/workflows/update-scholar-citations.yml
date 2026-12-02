@@ -1,0 +1,73 @@
+name: Update Google Scholar citations
+
+on:
+  schedule:
+    # 11:23 Asia/Shanghai; GitHub schedules can run later during busy periods.
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-scholar-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: ${{ !github.event.repository.fork && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out the current default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify the existing GitHub Pages source
+        shell: bash
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/scholar-pages-config.json"
+          if ! jq -e --arg branch "$DEFAULT_BRANCH" \
+            '.build_type == "legacy" and .source.branch == $branch and .source.path == "/"' \
+            "$RUNNER_TEMP/scholar-pages-config.json" > /dev/null; then
+            echo '::error::This workflow requires Pages to publish from the default branch root. Pages settings were not changed.'
+            exit 1
+          fi
+
+      - name: Test the citation parser
+        run: python3 -m unittest discover -s tests -p 'test_scholar_citations.py'
+
+      - name: Refresh the cached citation counts
+        run: python3 scripts/update_scholar_citations.py
+
+      - name: Save the citation snapshot
+        id: save
+        shell: bash
+        run: |
+          git add -- assets/scholar-citations.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Google Scholar citation counts'
+          git fetch origin "$DEFAULT_BRANCH"
+          git rebase "origin/$DEFAULT_BRANCH"
+          git push origin "HEAD:$DEFAULT_BRANCH"
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Request publication of the updated snapshot
+        if: steps.save.outputs.changed == 'true'
+        # A push made with GITHUB_TOKEN does not itself trigger a Pages build.
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
