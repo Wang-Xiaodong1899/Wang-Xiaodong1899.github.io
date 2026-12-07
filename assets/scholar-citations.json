@@ -1,30 +1,30 @@
 {
   "profile_id": "BEI2qi8AAAAJ",
-  "updated_at": "2026-12-02T09:43:12+00:00",
+  "updated_at": "2026-12-07T13:51:51+00:00",
   "papers": {
     "BEI2qi8AAAAJ:KlAtU1dfN6UC": {
       "title": "Visual chatgpt: Talking, drawing and editing with visual foundation models",
-      "citations": 1188,
+      "citations": 1192,
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AKlAtU1dfN6UC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=12904396268488665001,17251463799877978119,4132741375083615179,2972718519928208167",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:LkGwnXOMwfcC": {
       "title": "NUWA-XL: Diffusion over Diffusion for eXtremely Long Video Generation",
-      "citations": 237,
+      "citations": 238,
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3ALkGwnXOMwfcC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=7392551590540418051",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:ZeXyd9-uunAC": {
       "title": "HoloDrive: Holistic 2D-3D Multi-Modal Street Scene Generation for Autonomous Driving",
-      "citations": 40,
+      "citations": 43,
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AZeXyd9-uunAC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=10232727998082266731",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:r0BpntZqJG4C": {
       "title": "Open-R1-Video",
@@ -32,7 +32,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3Ar0BpntZqJG4C",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=4598591606057499344,8063344628011895267",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:RHpTSmoSYBkC": {
       "title": "Fine-flow Distilling Coarse-flow Video Generation for Long-Term Driving World Model",
@@ -40,7 +40,7 @@
       "estimated": true,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3ARHpTSmoSYBkC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=9942879161474260998,1030018283122536773",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:UebtZRa9Y70C": {
       "title": "ORES: Open-vocabulary Responsible Visual Synthesis",
@@ -48,7 +48,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AUebtZRa9Y70C",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=16590508595330168223",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:7PzlFSSx8tAC": {
       "title": "ProphetDWM: A Driving World Model for Rolling Out Future Actions and Videos",
@@ -56,7 +56,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3A7PzlFSSx8tAC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=9042913056464292795",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:qjMakFHDy7sC": {
       "title": "Testing Machine Learning Classifiers based on Compositional Metamorphic Relations.",
@@ -64,7 +64,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AqjMakFHDy7sC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=1761879124514510450",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:L8Ckcad2t8MC": {
       "title": "Learning 3d photography videos via self-supervised diffusion on single images",
@@ -72,7 +72,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AL8Ckcad2t8MC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=13218258669988466578",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:eQOLeE2rZwMC": {
       "title": "Revisiting Unsupervised Domain Adaptation Models: a Smoothness Perspective",
@@ -80,7 +80,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AeQOLeE2rZwMC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=9797197490471299596",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:hqOjcs7Dif8C": {
       "title": "Learning Invariant Representation with Consistency and Diversity for Semi-supervised Source Hypothesis Transfer",
@@ -88,15 +88,15 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AhqOjcs7Dif8C",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=5971616729303531825",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:4JMBOYKVnBMC": {
       "title": "LiViBench: An Omnimodal Benchmark for Interactive Livestream Video Understanding",
-      "citations": 9,
+      "citations": 10,
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3A4JMBOYKVnBMC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=13969276069395525781",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:R3hNpaxXUhUC": {
       "title": "A Training-Free Framework for Long Video Understanding via Video-Query-Options Similarity",
@@ -104,7 +104,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AR3hNpaxXUhUC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=4251277335083254482",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:TFP_iSt0sucC": {
       "title": "OpenDWM: Open driving world models",
@@ -112,7 +112,7 @@
       "estimated": true,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3ATFP_iSt0sucC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=8443589844328208884,6051692258822545430",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:TQgYirikUcIC": {
       "title": "Incentivizing Versatile Video Reasoning in MLLMs via Data-Efficient Reinforcement Learning",
@@ -120,7 +120,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3ATQgYirikUcIC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=13310766576414474850",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:j3f4tGmQtD8C": {
       "title": "LeanPO: Lean Preference Optimization for Likelihood Alignment in Video-LLMs",
@@ -128,7 +128,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3Aj3f4tGmQtD8C",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=3661075090887143932",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:JV2RwH3_ST0C": {
       "title": "SimForcing: Distilling simulation motion priors into real-domain robot world models",
@@ -136,7 +136,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AJV2RwH3_ST0C",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=4884606004614094344",
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:blknAaTinKkC": {
       "title": "PVWander: 3D Memory-guided Panoramic Video Wandering with Path-Facing Canonicalization",
@@ -144,7 +144,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AblknAaTinKkC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:maZDTaKrznsC": {
       "title": "Aha-Flow Distillation: Flow Markers Matter in LLM Reasoning",
@@ -152,7 +152,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AmaZDTaKrznsC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:_Qo2XoVZTnwC": {
       "title": "SLTR-Video: Efficient Video Reinforcement Learning with Short-and Long-Term Rewards",
@@ -160,7 +160,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3A_Qo2XoVZTnwC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:hFOr9nPyWt4C": {
       "title": "Lexicon-Aligned Prompting: A General Method for Dictionary-Guided Low-Resource Machine Translation",
@@ -168,7 +168,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AhFOr9nPyWt4C",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:mB3voiENLucC": {
       "title": "Reinforcement Learning for Versatile Video Reasoning Capabilities in Base Multimodal LLMs",
@@ -176,7 +176,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AmB3voiENLucC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:ULOm3_A8WrAC": {
       "title": "Enhancing Zero-shot 3D Photography via Mesh-represented Image Inpainting",
@@ -184,7 +184,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AULOm3_A8WrAC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:9yKSN-GCB0IC": {
       "title": "Background Cleaning and Direction Weight in Salient Object Detection",
@@ -192,7 +192,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3A9yKSN-GCB0IC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:Zph67rFs4hoC": {
       "title": "Supplementary Material of” Revisiting Unsupervised Domain Adaptation Models: a Smoothness Perspective”",
@@ -200,7 +200,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AZph67rFs4hoC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     },
     "BEI2qi8AAAAJ:roLk4NBRz8UC": {
       "title": "NUWA-3D: Learning 3D Photography Videos via Self-supervised Diffusion on Single Images (Supplementary Material)",
@@ -208,7 +208,7 @@
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BEI2qi8AAAAJ&citation_for_view=BEI2qi8AAAAJ%3AroLk4NBRz8UC",
       "cited_by_url": null,
-      "updated_at": "2026-12-02T09:43:12+00:00"
+      "updated_at": "2026-12-07T13:51:51+00:00"
     }
   }
 }
