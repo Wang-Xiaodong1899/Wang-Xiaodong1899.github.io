@@ -1,677 +1,797 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-    <title>Xiaodong Wang | Video Understanding & Generation</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff9ff3'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='70'%3E🎨%3C/text%3E%3C/svg%3E">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-        content="Xiaodong Wang (王晓东), Ph.D. candidate in the School of Computer Science, Peking University. Research on Video Understanding and Generation." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiaodong Wang 王晓东 | Multimodal Understanding &amp; World Models</title>
+  <meta name="description" content="Xiaodong Wang (王晓东), Ph.D. candidate at Peking University. Research on the joint optimization of multimodal understanding and world models.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%232656db' stroke-width='3'%3E%3Cellipse transform='rotate(40 20 20)' cx='20' cy='20' rx='8' ry='19'/%3E%3Cellipse transform='rotate(-40 20 20)' cx='20' cy='20' rx='8' ry='19'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    try { if (localStorage.getItem('xdw-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
   <style>
     :root {
-      --bg: #f5f7fb;
-      --card-bg: #ffffff;
-      --accent: #3f51b5;
-      --accent-soft: rgba(63, 81, 181, 0.08);
-      --text-main: #222222;
-      --text-sub: #555555;
-      --border-soft: #e2e6f0;
-      --code-bg: #f0f2f8;
-      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.12);
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+      --bg:#fff; --ink:#111d33; --text:#374459; --muted:#596980;
+      --accent:#285cce; --teal:#067e77; --stroke:#dfe6ee; --pale:#eef4ff;
+      --figure:linear-gradient(115deg,#f2f7ff,#f8faff 48%,#effbf9);
+      --grid:#4779ac24; --glass:#ffffffed; --lift:#22436f1c;
+      --face:Georgia,"Times New Roman",serif;
+    }
+    :root[data-theme="dark"]{
+      color-scheme: dark;
+      --bg:#0e1521; --ink:#f0f5ff; --text:#c7d2e4; --muted:#a4b5ca;
+      --accent:#8fb8ff; --teal:#59d5c8; --stroke:#2d3c52; --pale:#192c48;
+      --figure:linear-gradient(115deg,#12223c,#101d32 48%,#102d34);
+      --grid:#77b8fa2b; --glass:#0e1521ef; --lift:#0003;
+    }
+    *{box-sizing:border-box}
+    html{scroll-padding-top:70px;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:.9rem/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    .wrap{width:min(1080px,89%);margin-inline:auto}
+    h1,h2,h3,p,figure,ol,ul{margin:0}
+    h1,h2{font-family:var(--face);font-weight:500;color:var(--ink);line-height:1.13;letter-spacing:-.038em}
+    h2{font-size:clamp(1.38rem,2vw,1.6rem);margin-bottom:15px}
+    h3{font-size:1rem;color:var(--ink);font-weight:600}
+    p+p{margin-top:9px}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline;text-underline-offset:.2em}
+    button,input{font:inherit;color:inherit}
+    button,summary{cursor:pointer}
+    button{border:0;background:none;padding:0}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:5px}
+    .icon{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .icon-button{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;color:var(--text)}
+    .icon-button:hover{background:var(--pale);color:var(--accent)}
+    .mast{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke);z-index:10}
+    .bar,.brand,nav,.contacts,.contacts>a,.email summary,.portrait figcaption,.addresses>div,.tools,.filters,.search,.pub-links,footer{display:flex;align-items:center}
+    .bar{min-height:58px;gap:28px}
+    .brand{color:var(--ink);font:600 1.08rem var(--face);letter-spacing:-.04em;gap:11px;margin-right:auto;white-space:nowrap}
+    .brand svg{width:30px;height:30px;color:var(--accent)}
+    nav{align-self:stretch;gap:clamp(18px,2.1vw,34px)}
+    nav a{position:relative;display:flex;align-items:center;height:100%;font-size:.86rem;font-weight:500;color:var(--text)}
+    nav a[aria-current],nav a:hover{color:var(--accent)}
+    nav a[aria-current]::after{position:absolute;content:"";height:2px;background:currentColor;inset:auto 0 -1px}
+    .brand:hover,nav a:hover,.contacts a:hover,.projects a:hover,.pub-links a:hover{text-decoration:none}
+    #theme{border:1px solid var(--stroke)}
+    #menu{display:none}
+    #about{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6%;padding:clamp(22px,2.2vw,30px) 2.7% 26px 0}
+    h1{font-size:clamp(2.15rem,3.3vw,2.7rem);letter-spacing:-.038em;line-height:1.04}
+    h1 span{font:400 .46em/1.2 "Songti SC","STSong",serif;letter-spacing:.07em;display:inline-block;vertical-align:.2em;color:var(--muted);margin-left:.38em}
+    .position{font-size:.925rem;line-height:1.45;margin-top:11px;color:var(--text)}
+    .position a{font-weight:550}
+    .summary{max-width:700px;line-height:1.5;font-size:.91rem;margin-top:10px}
+    .summary strong{color:var(--accent);font-weight:600}
+    .summary strong+strong{color:var(--teal)}
+    .portrait{text-align:center;width:clamp(184px,16vw,204px);border-radius:18px}
+    .photo-box{position:relative;overflow:hidden;aspect-ratio:1;border-radius:inherit;background:var(--pale)}
+    .photo-open{display:block;width:100%;height:100%;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+    .photo-open:focus-visible{outline-offset:-4px;border-radius:inherit}
+    .photo-strip{display:flex;height:100%;transition:transform .75s cubic-bezier(.65,0,.25,1)}
+    .photo-strip img{flex:none;display:block;width:100%;height:100%;object-fit:cover;user-select:none}
+    .photo-controls[hidden]{display:none}
+    .photo-controls{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#07152896;backdrop-filter:blur(7px);border-radius:24px;padding:0 3px;color:#fff}
+    .photo-controls button{display:grid;place-items:center;width:25px;height:26px}
+    .photo-controls button:focus-visible{outline:2px solid white;outline-offset:-2px}
+    .photo-dot:before{content:"";height:6px;width:6px;border-radius:6px;background:#ffffff96;transition:width .3s}
+    .photo-dot[aria-current="true"]:before{width:17px;background:white}
+    #photo-toggle .icon{height:14px;width:14px;stroke:none;fill:currentColor}
+    #viewer{padding:0;background:var(--bg);color:var(--ink);border:0;border-radius:15px;max-width:94vw;max-height:96dvh}
+    #viewer::backdrop{background:#040e20cb}
+    #viewer img{display:block;max-width:94vw;max-height:calc(94dvh - 54px);object-fit:contain;margin:auto}
+    #viewer footer{padding:7px 12px 7px 18px;font-size:.94rem}
+    #viewer button{font-size:1.5rem;line-height:1}
+    @media(max-width:700px){
+      .photo-controls{bottom:5px}
+      .photo-controls button{width:24px;height:24px}
+      .portrait figcaption{min-height:2.6em;text-wrap:balance}
+      .portrait figcaption .icon{display:none}
+    }
+    .portrait figcaption{justify-content:center;gap:5px;margin-top:7px;font-size:.82rem;line-height:1.3;color:var(--muted)}
+    .contacts{gap:9px;margin-top:15px;flex-wrap:wrap}
+    .contacts>a,.email summary{border:1px solid var(--stroke);background:var(--bg);padding:0 13px;height:36px;gap:7px;border-radius:9px;color:var(--ink);font-weight:550;font-size:.86rem;box-shadow:0 1px 2px #18315908;transition:background .15s,border-color .15s}
+    .contacts>a:hover{background:var(--pale);border-color:var(--accent)}
+    .contacts .icon{width:18px;height:18px}
+    .email{position:relative}
+    .email summary{list-style:none;background:#2359cc;color:white;border-color:#2359cc}
+    .email summary:hover,.email[open] summary{background:#1847ad}
+    summary::-webkit-details-marker{display:none}
+    .email .caret{width:14px;margin-left:1px}
+    .email[open] .caret{transform:rotate(180deg)}
+    .addresses{position:absolute;z-index:5;top:calc(100% + 10px);left:0;width:max-content;max-width:89vw;background:var(--bg);padding:10px 14px;border:1px solid var(--stroke);border-radius:12px;box-shadow:0 8px 28px var(--lift);font-size:.9rem}
+    .addresses>div{justify-content:space-between;gap:16px}
+    .addresses a{overflow-wrap:anywhere}
+    .addresses span{display:block;color:var(--teal)}
+    /* Research illustration */
+    #research{position:relative;border-radius:22px;border:1px solid var(--stroke);background:var(--figure);overflow:hidden;isolation:isolate;padding:10px 20px 14px}
+    #research::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--grid) .88px,transparent 1px) center/16px 16px;mask-image:linear-gradient(#0004,#000 37%,#000 74%,transparent)}
+    .figure-head{display:flex;align-items:center;justify-content:space-between}
+    .figure-head h2{display:flex;align-items:center;gap:9px;font:600 .74rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0}
+    .figure-head .scope{color:var(--accent);width:19px;height:19px}
+    #motion{width:32px;height:32px;background:var(--glass);border:1px solid var(--stroke);color:var(--text)}
+    #motion:hover{color:var(--accent);border-color:currentColor}
+    #motion .icon{width:16px;height:16px;stroke:none;fill:currentColor}
+    .playing .play,.paused .pause{display:none}
+    #scene,.stage-labels{width:90%;margin-inline:auto}
+    #scene{display:block;height:auto;overflow:visible;margin-top:-18px;pointer-events:none}
+    .stage-labels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px;margin-top:3px}
+    .stage-labels b{color:var(--ink);display:block;font-size:.925rem;line-height:1.23;letter-spacing:-.02em;font-weight:600}
+    .stage-labels span{display:block;font-size:.81rem;margin-top:2px;color:var(--muted)}
+    .stage-labels div:first-child b{color:var(--accent)}
+    .stage-labels div:last-child b{color:var(--teal)}
+    :root[data-theme="dark"] #terrain path[stroke="#009789"]{stroke:#4ce4ce}
+    .paused #scene *{animation-play-state:paused!important}
+    .wave-bar{animation:level 1.25s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+    @keyframes level{0%{transform:scaleY(.35)}65%{transform:scaleY(1)}100%{transform:scaleY(.68)}}
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+    .overview,.career,.honors{display:grid;gap:6.5%}
+    .overview{grid-template-columns:minmax(0,1.54fr) minmax(0,1fr);margin:30px 0}
+    .bio p{line-height:1.52}
+    .projects>a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid var(--stroke);color:var(--ink)}
+    .projects>a:first-of-type{padding-top:3px}
+    .projects>a:last-child{border-bottom:0}
+    .project-icon{display:grid;place-items:center;background:var(--pale);color:var(--accent);width:40px;height:40px;font-size:19px;border-radius:10px}
+    .projects>a:nth-of-type(2) .project-icon{background:#17b49617;color:var(--teal)}
+    .projects>a:last-child .project-icon{background:#9977ed19;color:#8563dc}
+    .projects>a>.icon{margin-top:3px;color:var(--muted);transition:transform .2s}
+    .projects>a:hover>.icon{transform:translate(2px,-2px)}
+    .projects>a:hover b{color:var(--accent)}
+    .projects b{display:block;font-size:.94rem;letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere;font-weight:600}
+    .projects small,.projects em{display:block;font-size:.85rem;line-height:1.4;color:var(--text);margin-top:3px}
+    .projects em{display:flex;gap:5px;align-items:center;font-size:.8rem;font-style:normal;color:var(--muted)}
+    .projects em .icon{width:14px;height:14px}
+    .block{padding:28px 0;border-top:1px solid var(--stroke)}
+    .pub-note{font-size:.86rem;margin-top:-6px;color:var(--muted)}
+    .tools{margin:14px 0 2px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .filters{gap:5px;flex-wrap:wrap}
+    .filters button{padding:6px 10px;border-radius:7px;font-size:.85rem;font-weight:500}
+    .filters button:hover{background:var(--pale)}
+    .filters [aria-pressed="true"]{color:var(--accent);background:var(--pale);font-weight:600}
+    .search{padding:6px 10px;gap:8px;border:1px solid var(--stroke);border-radius:8px;color:var(--muted)}
+    .search:focus-within{border-color:var(--accent)}
+    .search input{border:0;background:transparent;width:175px;font-size:.92rem;outline:0;color:var(--ink)}
+    #result:not(:empty){margin-top:14px;color:var(--muted);font-size:.86rem}
+    .pub-list,.award-list{list-style:none;padding:0}
+    .pub-item{padding:15px 0;display:grid;grid-template-columns:158px 1fr;column-gap:20px;row-gap:3px;align-items:start}
+    .pub-item[hidden]{display:none}
+    .pub-item:not(:last-child){border-bottom:1px solid var(--stroke)}
+    .pub-item>*{grid-column:2}
+    .pub-item .badge{grid-column:1;grid-row:1 / span 4;justify-self:start;color:var(--accent);font-size:.81rem;font-weight:600;letter-spacing:.01em;padding-top:1px}
+    .pub-title{color:var(--ink);font-size:.97rem;font-weight:600;letter-spacing:-.015em;line-height:1.34}
+    .pub-authors{font-size:.87rem;line-height:1.44}
+    .pub-authors strong{color:var(--ink);font-weight:600}
+    .pub-authors u{text-decoration:none}
+    .pub-venue{color:var(--muted);font-size:.83rem}
+    .pub-links{margin-top:1px;flex-wrap:wrap;gap:5px 16px;font-size:.83rem;font-weight:550}
+    .pub-links a:not(.citation-link)::after{content:' ↗';font-size:.8em}
+    .pub-links a:hover{text-decoration:underline}
+    .citation-link{border-radius:6px;font-size:.8rem;padding:1px 8px;background:var(--pale);font-variant-numeric:tabular-nums}
+    .career{grid-template-columns:41% 1fr}
+    .edu-item,.exp-item{display:flex;align-items:flex-start;gap:13px;padding:10px 0;font-size:.88rem}
+    .edu-logo,.exp-logo{background:white;border-radius:10px;width:48px;height:48px;display:grid;place-items:center;flex:none;overflow:hidden;border:1px solid #e7ebef}
+    .edu-logo img,.exp-logo img{width:100%;height:100%;object-fit:contain}
+    .title{color:var(--ink);font-weight:600;font-size:.94rem}
+    .date{font-size:.86rem;margin-top:3px;color:var(--muted)}
+    .honors{grid-template-columns:1.65fr 1fr}
+    .award-list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+    .award-year,footer{color:var(--muted);font-variant-numeric:tabular-nums}
+    footer{justify-content:space-between;gap:20px;padding:15px 0 20px;font-size:.85rem;border-top:1px solid var(--stroke)}
+    footer a{white-space:nowrap}
+    @media(max-width:980px){
+      .bar{gap:16px}
+      nav{gap:15px}
+      nav a{font-size:.86rem}
+      .portrait{width:178px}
+      #about{gap:5%;padding-right:0}
+      .summary,.position{font-size:.9rem}
+      .overview{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:5%}
+      #scene,.stage-labels{width:100%}
+      .stage-labels b{font-size:.9rem}
+      .stage-labels span{font-size:.79rem}
+      .tools{align-items:stretch;flex-direction:column-reverse}
+      .search input{width:100%}
+    }
+    @media(max-width:890px){
+      #menu{display:grid}
+      .bar{min-height:54px;gap:10px}
+      nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:10px 5.5% 20px;background:var(--bg);box-shadow:0 12px 18px var(--lift)}
+      nav.open{display:grid;gap:0}
+      nav a{padding:9px 0;font-size:1rem}
+      nav a[aria-current]::after{display:none}
+      .overview,.honors,.career{grid-template-columns:1fr;gap:23px}
+      .projects>a{padding:10px 0}
+      .pub-item{grid-template-columns:132px 1fr}
+      .contacts{gap:7px}
+      .contacts>a,.email summary{padding:0 11px;gap:6px}
+      .portrait{width:172px}
+      .stage-labels span{display:none}
+      .stage-labels b{font-size:.92rem;text-wrap:balance}
+      #research{padding:9px 12px 14px}
+      #scene{margin-top:-7px}
+    }
+    @media(max-width:700px){
+      #about{grid-template-columns:1fr auto;gap:0 12px;padding:21px 0 19px}
+      .intro{display:contents}
+      h1{font-size:clamp(1.7rem,5.5vw,2.15rem);align-self:end;grid-column:1}
+      h1 span{font-size:.52em;margin-left:.25em}
+      .position{grid-row:2;font-size:.88rem;align-self:start;margin-top:8px}
+      .portrait{grid-area:1/2/3/3;align-self:start}
+      .portrait{width:clamp(100px,23vw,142px);border-radius:16px}
+      .portrait figcaption{font-size:.73rem;margin-top:9px}
+      .summary,.contacts{grid-column:1/-1}
+      .summary{margin-top:13px}
+      .contacts{margin-top:12px}
+      .pub-item{display:flex;flex-direction:column;padding:13px 0}
+      .pub-item .badge{padding:0}
+      .pub-title{font-size:.95rem}
+      .overview{margin:22px 0}
+      .block{padding:22px 0}
+      .filters{gap:3px}
+      .filters button{font-size:.84rem;padding:7px 9px}
+      .figure-head{padding:0 4px}
+      .figure-head h2{font-size:.67rem}
+      .stage-labels b{font-size:clamp(.72rem,2.6vw,.91rem);text-wrap:balance}
+      .stage-labels{margin-top:5px}
+      #scene{margin-top:2px}
+      #research{border-radius:15px;padding:6px 7px 12px}
+      .search input{font-size:1rem}
+      .contacts>a,.email summary{font-size:.85rem;padding:0 10px}
+      .brand{font-size:1.05rem}
+      .brand svg{width:31px;height:31px}
+      .wrap{width:91%}
+      h2{margin-bottom:12px}
+      .pub-note{margin-top:0}
+    }
+    @media(max-width:520px){
+      h1 span{display:block;margin:5px 0 0;font-size:.95rem}
+      .position{line-height:1.42;font-size:.86rem}
+      .contacts .icon{width:16px}
+      .email .caret{display:none}
+      .contacts>a,.email summary{height:36px;font-size:.81rem;padding:0 9px}
+      .portrait figcaption{font-size:.69rem;gap:3px}
+      .addresses{font-size:.82rem}
+      .stage-labels b{max-width:8em;margin:auto;font-size:clamp(.72rem,3.24vw,.86rem)}
+      .stage-labels div:last-child b{max-width:4em}
+      .stage-labels div:nth-child(2) b{max-width:7em}
+      .award-list li{font-size:.88rem}
+    }
+    @media(max-width:380px){
+      .contacts>a,.email summary{font-size:.76rem;padding:0 7px;gap:5px}
+      .contacts{gap:5px}
+      .stage-labels b{font-size:.66rem}
+      .addresses>div{gap:4px}
+      h1{font-size:1.6rem}
+      .portrait{width:88px}
+      .portrait figcaption{font-size:.63rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media print{
+      .mast,.tools,#motion,footer,.email summary{display:none}
+      .pub-item,.edu-item,.exp-item,#research{break-inside:avoid}
+      .wrap{width:100%}
+      .pub-item[hidden]{display:grid}
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-main);
-      color: var(--text-main);
-      background: radial-gradient(circle at top left, #dde5ff 0, var(--bg) 38%, #fefefe 100%);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    body {
-      padding: 20px;
-    }
-
-    .page {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    /* Top navigation */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .logo-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-size: 11px;
-      padding: 6px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid var(--accent-soft);
-      backdrop-filter: blur(12px);
-    }
-
-    .logo-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 6px var(--accent-soft);
-    }
-
-    .top-nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    .top-nav a {
-      padding: 6px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid transparent;
-      color: var(--text-sub);
-    }
-
-    .top-nav a:hover {
-      border-color: var(--accent-soft);
-      background: rgba(255, 255, 255, 0.9);
-      text-decoration: none;
-      color: var(--accent);
-    }
-
-    /* Hero / profile */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr);
-      gap: 26px;
-      padding: 24px 22px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-soft);
-    }
-
-    @media (max-width: 720px) {
-      body {
-        padding: 12px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 18px 16px;
-      }
-    }
-
-    .hero-left h1 {
-      margin: 0 0 4px;
-      font-size: 26px;
-    }
-
-    .hero-left .name-sub {
-      font-size: 14px;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-    }
-
-    .tagline {
-      font-size: 15px;
-      color: var(--text-sub);
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .hero-meta {
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-
-    .hero-meta a {
-      font-weight: 500;
-    }
-
-    .emails {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 12px;
-    }
-
-    .chip {
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: #1b2559;
-      border: 1px solid rgba(63, 81, 181, 0.22);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .pill-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-soft);
-      background: #f7f8ff;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .pill-link span.icon {
-      font-size: 14px;
-    }
-
-    .pill-link.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .pill-link.primary:hover {
-      background: #2f3fa6;
-    }
-
-    .pill-link:hover {
-      text-decoration: none;
-      border-color: var(--accent-soft);
-      background: #ffffff;
-    }
-
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar-wrap {
-      width: 180px;
-      height: 180px;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
-      background: #c2c9ff;
-    }
-
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .side-note {
-      font-size: 12px;
-      color: var(--text-sub);
-      text-align: center;
-      padding: 6px 10px;
-      border-radius: var(--radius-pill);
-      background: #f5f6ff;
-    }
-
-    /* Sections */
-    main {
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    section {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-soft);
-      padding: 18px 18px 16px;
-    }
-
-    section h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    section h2 span.emoji {
-      font-size: 18px;
-    }
-
-    section p {
-      font-size: 14px;
-      line-height: 1.7;
-      margin: 0 0 8px;
-      color: var(--text-sub);
-    }
-
-    ul {
-      margin: 6px 0 8px;
-      padding-left: 18px;
-    }
-
-    ul li {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 720px) {
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Research area tags */
-    .topic-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-      margin-bottom: 4px;
-    }
-
-    .topic-tag {
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: #f3f4ff;
-      border: 1px dashed #c2c7ff;
-      color: #1c2654;
-    }
-
-    /* Education & Experience cards */
-    .edu-item,
-    .exp-item {
-      padding: 9px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(226, 231, 245, 0.95);
-      background: #fafbff;
-      margin-bottom: 8px;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 10px 14px;
-      align-items: center;
-    }
-
-    .edu-logo,
-    .exp-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #e3e7ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .edu-logo img,
-    .exp-logo img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .edu-main,
-    .exp-main {
-      font-size: 14px;
-    }
-
-    .edu-main .title,
-    .exp-main .title {
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .edu-main .meta,
-    .exp-main .meta {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-bottom: 2px;
-    }
-
-    .edu-main .date,
-    .exp-main .date {
-      font-size: 12px;
-      color: #6b7280;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 600px) {
-      .edu-item,
-      .exp-item {
-        grid-template-columns: 1fr;
-      }
-
-      .edu-main .date,
-      .exp-main .date {
-        white-space: normal;
-      }
-    }
-
-    /* Publications */
-    .pub-note {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .pub-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .pub-item {
-      padding: 8px 10px;
-      border-radius: 11px;
-      border: 1px solid #e3e6f6;
-      background: #fbfcff;
-      margin-bottom: 7px;
-    }
-
-    .pub-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: #3b3f68;
-      margin-bottom: 3px;
-    }
-
-    .pub-authors {
-      font-size: 13px;
-      color: #4b5563;
-      margin-bottom: 2px;
-    }
-
-    .pub-venue {
-      font-size: 12px;
-      color: #6b7280;
-      margin-bottom: 3px;
-    }
-
-    .pub-links a {
-      font-size: 12px;
-      margin-right: 6px;
-    }
-
-    .pub-links .citation-link {
-      display: inline-block;
-      padding: 2px 8px;
-      margin-top: 3px;
-      border: 1px solid #dbe2f5;
-      border-radius: var(--radius-pill);
-      background: #eef2ff;
-      color: #3730a3;
-      font-size: 12px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .citation-link:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      background: #eef2ff;
-      color: #3730a3;
-      margin-left: 6px;
-    }
-
-    /* Awards & service */
-    .pill-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill-list li {
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      background: #f3f4ff;
-      border: 1px solid #e0e3ff;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .award-list {
-      list-style: none;
-      padding: 0;
-      margin: 4px 0 0;
-    }
-
-    .award-list li {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-bottom: 2px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .award-year {
-      font-size: 12px;
-      color: #6b7280;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 600px) {
-      .award-list li {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .award-year {
-        white-space: normal;
-      }
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 16px;
-      font-size: 11px;
-      text-align: center;
-      color: #9ca3af;
-      padding-bottom: 8px;
-    }
   </style>
 </head>
-<body>
-  <div class="page">
-    <header>
-      <div class="top-bar">
-        <div class="logo-mark">
-          <div class="logo-dot"></div>
-          <span>Xiaodong Wang · 王晓东</span>
-        </div>
-        <nav class="top-nav">
-          <a href="#about">About</a>
-          <a href="#research">Education</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
-          <a href="#awards">Awards</a>
-          <a href="#service">Service</a>
-        </nav>
-      </div>
-
-      <div class="hero">
-        <div class="hero-left">
-          <h1>Xiaodong Wang <span style="font-size:14px; font-weight:400;">(王晓东)</span></h1>
-          <div class="name-sub">Video Understanding · Video Generation</div>
-
-          <!-- <p class="tagline">
-            I build models that can <strong>see</strong>, <strong>imagine</strong>, and <strong>talk</strong> –
-            from Visual ChatGPT to long-horizon video generation.
-          </p> -->
-
-          <div class="hero-meta">
-            Ph.D. candidate, Computer Science<br />
-            <a href="https://cs.pku.edu.cn/" target="_blank">School of Computer Science</a> & <a href="https://www.ece.pku.edu.cn/" target="_blank">School of Electronic and Computer Engineering</a>,
-            <a href="https://www.pku.edu.cn/" target="_blank">Peking University</a><br />
-            Supervised by <a href="https://www.ece.pku.edu.cn/info/1046/2801.htm" target="_blank">Prof. Peixi Peng</a>
-          </div>
-
-          <div class="emails">
-            Email: <i>wangxd220</i> [@] gmail.com<br />
-            Email: <i>wangxiaodong21s</i> [@] stu.pku.edu.cn
-          </div>
-
-          <div class="chip-row">
-            <div class="chip">🎓 Ph.D. candidate</div>
-            <div class="chip">📍 SHENZHEN, CHINA</div>
-            <div class="chip">🔎 Vision × Language</div>
-          </div>
-
-          <div class="hero-links">
-            <a class="pill-link primary" href="https://scholar.google.com/citations?user=BEI2qi8AAAAJ&hl=en" target="_blank">
-              <span class="icon">📚</span><span>Google Scholar</span>
-            </a>
-            <a class="pill-link" href="https://github.com/Wang-Xiaodong1899" target="_blank">
-              <span class="icon">🐙</span><span>GitHub</span>
-            </a>
-            <!-- <a class="pill-link" href="https://wang-xiaodong1899.github.io/assets/CV_Xiaodong%20Wang.pdf" target="_blank">
-              <span class="icon">📄</span><span>CV (EN)</span>
-            </a>
-            <a class="pill-link" href="https://wang-xiaodong1899.github.io/assets/CV_王晓东.pdf" target="_blank">
-              <span class="icon">📄</span><span>CV (中文)</span>
-            </a> -->
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="avatar-wrap">
-            <img src="assets/imgs/xdw.jpg" alt="Portrait of Xiaodong Wang" />
-          </div>
-          <div class="side-note">
-          Taken at Tsinghua University campus
-          </div>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="brand" viewBox="0 0 44 44">
+        <g fill="none" stroke-width="2.7">
+          <ellipse cx="22" cy="22" rx="9" ry="21" transform="rotate(48 22 22)" stroke="#3b65ed"/>
+          <ellipse cx="22" cy="22" rx="9" ry="21" transform="rotate(-48 22 22)" stroke="currentColor"/>
+          <ellipse cx="22" cy="22" rx="20" ry="7" transform="rotate(-12 22 22)" stroke="#5598ff" stroke-width="2"/>
+        </g>
+        <circle cx="22" cy="22" r="3.6" fill="currentColor"/>
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+      <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3l11 6-11 6zM5.5 12v5q6.5 5 13 0v-5M22 10v7"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.14c-3.19.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.3-.51-1.47.12-3.05 0 0 .97-.31 3.16 1.18a11.2 11.2 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.05.75.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.5A9.4 9.4 0 0 1 10.5 3 9.2 9.2 0 1 0 21 13.5Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>Xiaodong Wang</a>
+      <nav aria-label="Main navigation" id="navigation">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#awards">Awards</a>
+        <a href="#service">Service</a>
+      </nav>
+      <button id="theme" class="icon-button" aria-label="Switch to dark mode"><svg class="icon"><use href="#moon"/></svg></button>
+      <button id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="about" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Xiaodong Wang <span lang="zh">王晓东</span></h1>
+        <p class="position">Ph.D. candidate in Computer Science at <a href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer">Peking University</a><br>Advised by <a href="https://www.ece.pku.edu.cn/info/1046/2801.htm" target="_blank" rel="noopener noreferrer">Prof. Peixi Peng</a></p>
+        <p class="summary">I study how to jointly optimize <strong>multimodal understanding</strong> and <strong>world models</strong>. My goal is to help models use video and language to predict the effects of actions, then learn from the gap between what they predicted and what they observed.</p>
+        <div class="contacts">
+          <details class="email">
+            <summary><svg class="icon"><use href="#mail"/></svg>Email<svg class="icon caret" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+            <div class="addresses">
+              <div><a href="mailto:wangxd220@gmail.com">wangxd220@gmail.com</a><button aria-label="Copy Gmail address" class="icon-button"><svg class="icon"><use href="#copy"/></svg></button></div>
+              <div><a href="mailto:wangxiaodong21s@stu.pku.edu.cn">wangxiaodong21s@stu.pku.edu.cn</a><button aria-label="Copy university email address" class="icon-button"><svg class="icon"><use href="#copy"/></svg></button></div>
+              <span role="status"></span>
+            </div>
+          </details>
+          <a href="https://scholar.google.com/citations?user=BEI2qi8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#scholar"/></svg>Google Scholar</a>
+          <a href="https://github.com/Wang-Xiaodong1899" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg>GitHub</a>
         </div>
       </div>
-    </header>
+      <figure class="portrait" aria-label="Photos of Xiaodong Wang" aria-roledescription="carousel">
+        <div class="photo-box">
+          <button class="photo-open" aria-label="Enlarge photo from Beijing, China" aria-haspopup="dialog">
+            <span class="photo-strip">
+              <img src="assets/imgs/xdw.jpg" alt="Xiaodong Wang on the Tsinghua University campus" data-place="Beijing, China" draggable="false">
+              <img src="assets/imgs/xdw-rio.jpg" alt="Group photo in Rio de Janeiro, Brazil" data-place="Rio de Janeiro, Brazil" draggable="false" aria-hidden="true">
+            </span>
+          </button>
+          <div class="photo-controls" hidden>
+            <button class="photo-dot" aria-label="Show Beijing photo" aria-current="true"></button>
+            <button class="photo-dot" aria-label="Show Rio de Janeiro photo" aria-current="false"></button>
+            <button id="photo-toggle" aria-label="Pause slideshow">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <figcaption><svg class="icon"><use href="#pin"/></svg><span>Beijing, China</span></figcaption>
+      </figure>
+      <dialog id="viewer" aria-labelledby="photo-location">
+        <img alt="">
+        <footer><span id="photo-location"></span><button class="icon-button" aria-label="Close photo" autofocus>×</button></footer>
+      </dialog>
+    </section>
+    <section id="research" aria-labelledby="focus" class="playing">
+      <div class="figure-head">
+        <h2 id="focus"><svg class="icon scope" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l3-7 4 14 4-14 3 7h4"/></svg>Research focus</h2>
+        <button id="motion" class="icon-button" aria-label="Pause animation" title="Pause animation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M6 3v18l14-9z"/></svg>
+        </button>
+      </div>
+      <svg id="scene" viewBox="0 0 1080 210" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="sceneTitle">Joint optimization of multimodal understanding and world models</title>
+        <desc id="sceneDesc">Video, language and audio help a model interpret a scene and predict how it changes. Comparing predictions with observations provides feedback for learning to interpret the scene.</desc>
+        <defs>
+          <linearGradient id="sky" x2=".72" y2="1">
+            <stop stop-color="#aacbff"/><stop offset=".62" stop-color="#ecf7ff"/><stop offset="1" stop-color="#759cf7"/>
+          </linearGradient>
+          <linearGradient id="ridge" x2=".35" y2="1"><stop stop-color="#589ffa"/><stop offset="1" stop-color="#1646bc"/></linearGradient>
+          <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#c7dbff"/><stop offset="1" stop-color="#4384fb"/></linearGradient>
+          <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="385" x2="695">
+            <stop stop-color="#2355ea"/><stop offset=".22" stop-color="#5089ff"/><stop offset=".43" stop-color="#614bdd"/><stop offset=".57" stop-color="#4173ed"/><stop offset=".8" stop-color="#02b4c1"/><stop offset="1" stop-color="#00a38e"/>
+          </linearGradient>
+          <linearGradient id="glass" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e4f0ff"/></linearGradient>
+          <linearGradient id="field" x2="0" y2="1">
+            <stop stop-color="#00caa9" stop-opacity=".7"/><stop offset=".56" stop-color="#52ded3" stop-opacity=".4"/><stop offset="1" stop-color="#b5f9f1" stop-opacity=".06"/>
+          </linearGradient>
+          <radialGradient id="halo"><stop stop-color="#3479fa" stop-opacity=".18"/><stop offset="1" stop-color="#3479fa" stop-opacity="0"/></radialGradient>
+          <radialGradient id="haze"><stop stop-color="#1cd2c0" stop-opacity=".22"/><stop offset="1" stop-color="#1cd2c0" stop-opacity="0"/></radialGradient>
+          <filter id="shadow" x="-50%" y="-50%" width="220%" height="240%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1745a4" flood-opacity=".17"/></filter>
+          <clipPath id="frame"><rect width="160" height="104" rx="8"/></clipPath>
+          <pattern id="pixels" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" stroke="#ecfaff" fill="none" stroke-width=".9"/></pattern>
+          <pattern id="fine" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#fcffff"/></pattern>
+        </defs>
+        <ellipse cx="188" cy="134" rx="160" ry="78" fill="url(#halo)"/>
+        <ellipse cx="908" cy="146" rx="170" ry="64" fill="url(#haze)"/>
+        <ellipse cx="471" cy="107" rx="122" ry="92" fill="url(#halo)"/>
+        <ellipse cx="614" cy="108" rx="122" ry="92" fill="url(#haze)"/>
+        <g id="stardust"></g>
+        <g id="links"></g>
+        <g class="float">
+          <g transform="translate(122 15) skewY(10)">
+            <rect width="158" height="108" rx="9" fill="url(#screen)" fill-opacity=".52" stroke="#5585ee" stroke-width="1.35"/>
+            <rect width="158" height="108" rx="9" fill="url(#pixels)" opacity=".85"/>
+          </g>
+          <g transform="translate(98 31) skewY(10)">
+            <rect width="160" height="108" rx="9" fill="url(#screen)" fill-opacity=".86" stroke="#326fe2" stroke-width="1.5"/>
+            <rect width="160" height="108" rx="9" fill="url(#fine)" opacity=".85"/>
+          </g>
+          <g transform="translate(74 48) skewY(10)" filter="url(#shadow)">
+            <rect x="-4" y="-4" width="168" height="112" rx="11" fill="url(#glass)" stroke="#326bec" stroke-width="1.4"/>
+            <g clip-path="url(#frame)">
+              <rect width="160" height="104" fill="url(#sky)"/>
+              <circle cx="115" cy="25" r="12" fill="#fff" opacity=".95"/>
+              <path d="m-3 71 30-27 9 4 23-23 11 11 10-4 34 27 18-16 31 14v54H-3" fill="#88b0f6"/>
+              <path d="m-2 82 37-32 12 3 26-29 26 29 13 1 25 16 26-10v50H-2" fill="url(#ridge)"/>
+              <path d="m43 58 30-34 19 21-16-10-6 8-1-6-14 16 3-8Z" fill="white" opacity=".9"/>
+              <path d="m73 24 24 28 15 3 30 16-24-4-20 8-7-12-15-26Z" fill="#a9d4ff" opacity=".6"/>
+              <path d="M-1 62q22-12 52 6t49 4q21-8 36-24l25-11v70H0" fill="#3264d5"/>
+              <path d="M0 78q15-13 55 3t72-6l33-20v51H0" fill="#1747b1"/>
+              <path d="M0 91q39-17 69-3t91-11v29H0" fill="#2c59cf"/>
+              <path d="M0 77h160v28H0" fill="url(#fine)" opacity=".25"/>
+              <rect width="160" height="104" fill="url(#pixels)" opacity=".18"/>
+              <path stroke="#fff" stroke-width="1.6" fill="none" d="M10 20V10h10m120 0h10v10M10 84v10h10m120 0h10V84"/>
+            </g>
+          </g>
+          <g transform="translate(47 92) skewY(-6)" filter="url(#shadow)">
+            <rect width="55" height="44" rx="9" fill="url(#glass)" stroke="#5184ed" stroke-width="1.3"/>
+            <text x="27.5" y="31" fill="#275ed0" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" font-size="27">Aa</text>
+          </g>
+          <g transform="translate(181 154) skewY(-6)" filter="url(#shadow)">
+            <rect width="100" height="40" rx="9" fill="url(#glass)" stroke="#4c83f9" stroke-width="1.35"/>
+            <g id="sound" stroke="#2964ec" stroke-linecap="round" stroke-width="2.6"></g>
+          </g>
+        </g>
+        <g id="ribbon" fill="none" stroke="url(#flow)"></g>
+        <g id="runners"></g>
+        <g id="terrain"></g>
+      </svg>
+      <div class="stage-labels">
+        <div><b>Multimodal Understanding</b><span>Video, language &amp; audio</span></div>
+        <div><b>Joint Optimization</b><span>Scene context &amp; prediction feedback</span></div>
+        <div><b>World Models</b><span>Action-conditioned prediction</span></div>
+      </div>
+    </section>
 
-    <main>
-      <section id="about">
-        <h2><span class="emoji">👋</span>About</h2>
-        <div class="two-col">
-          <div>
-            <p>
-              I am a CS Ph.D. candidate in the 
-              <a href="https://cs.pku.edu.cn/" target="_blank">School of Computer Science</a> & <a href="https://www.ece.pku.edu.cn/" target="_blank">School of Electronic and Computer Engineering</a>,
-              <a href="https://www.pku.edu.cn/" target="_blank">Peking University.</a> I am fortunate to be advised by Prof. <a href="https://www.ece.pku.edu.cn/info/1046/2801.htm" target="_blank">Peixi Peng</a>.
+    <div class="overview">
+      <section class="bio" aria-labelledby="bio-title">
+        <h2 id="bio-title">About me</h2>
+        <p>
+              I am a CS Ph.D. candidate in the
+              <a href="https://cs.pku.edu.cn/" target="_blank" rel="noopener noreferrer">School of Computer Science</a> & <a href="https://www.ece.pku.edu.cn/" target="_blank" rel="noopener noreferrer">School of Electronic and Computer Engineering</a>,
+              <a href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer">Peking University.</a> I am fortunate to be advised by Prof. <a href="https://www.ece.pku.edu.cn/info/1046/2801.htm" target="_blank" rel="noopener noreferrer">Peixi Peng</a>.
             </p>
             <p>
-              Before that, I received my M.S. degree in Software Engineering from 
-              <a href="https://www.pku.edu.cn/" target="_blank">Peking University</a>, and my B.S. degree in Data Science from 
-              <a href="https://www.bistu.edu.cn" target="_blank">Beijing Information Science and Technology University</a>, 
+              Before that, I received my M.S. degree in Software Engineering from
+              <a href="https://www.pku.edu.cn/" target="_blank" rel="noopener noreferrer">Peking University</a>, and my B.S. degree in Data Science from
+              <a href="https://www.bistu.edu.cn" target="_blank" rel="noopener noreferrer">Beijing Information Science and Technology University</a>,
               graduating with the President Scholarship, the highest student honor.
             </p>
             <p>
-              I am currently an intern at 
-              <a href="https://www.bytedance.com/zh/" target="_blank">ByteDance</a>, 
-              serving as the student leader in a collaborative research project. Previously, I have been an intern at the 
-              <a href="https://www.msra.cn/" target="_blank">Microsoft Research Asia (MSRA)</a>, 
-              working closely with <a href="https://chenfei-wu.github.io/" target="_blank">Dr. Chenfei Wu</a> and 
-              <a href="https://nanduan.github.io/" target="_blank">Dr. Nan Duan</a>, <a href="https://www.sensetime.com/cn" target="_blank">SenseTime Research</a>, <a href="https://www.megvii.com" target="_blank">Megvii Research</a>, and 
-              <a href="http://www.ict.cas.cn" target="_blank">Institute of Computing Technology, Chinese Academy of Sciences.</a>
-              
+              I am currently an intern at
+              <a href="https://www.bytedance.com/zh/" target="_blank" rel="noopener noreferrer">ByteDance</a>,
+              serving as the student leader in a collaborative research project. Previously, I have been an intern at the
+              <a href="https://www.msra.cn/" target="_blank" rel="noopener noreferrer">Microsoft Research Asia (MSRA)</a>,
+              working closely with <a href="https://chenfei-wu.github.io/" target="_blank" rel="noopener noreferrer">Dr. Chenfei Wu</a> and
+              <a href="https://nanduan.github.io/" target="_blank" rel="noopener noreferrer">Dr. Nan Duan</a>, <a href="https://www.sensetime.com/cn" target="_blank" rel="noopener noreferrer">SenseTime Research</a>, <a href="https://www.megvii.com" target="_blank" rel="noopener noreferrer">Megvii Research</a>, and
+              <a href="http://www.ict.cas.cn" target="_blank" rel="noopener noreferrer">Institute of Computing Technology, Chinese Academy of Sciences.</a>
 
             </p>
-          </div>
-
-          <div>
-            <p><strong>Research interests</strong></p>
-            <div class="topic-tags">
-              <span class="topic-tag">Video Understanding</span>
-              <span class="topic-tag">Video Generation</span>
-            </div>
-            <p>
-              In short, I enjoy teaching models how to watch videos, imagine new worlds, and talk about them like a curious researcher.
-            </p>
-            <p>
-              <p><strong>Highlights Projects</strong></p>
-              • <a href="https://github.com/Wang-Xiaodong1899/Open-R1-Video" target="_blank">Open-R1-Video</a> (the 1st Open-Source R1-like Video-LLM, 370+ GitHub⭐)<br />
-              • <a href="https://github.com/microsoft/visual-chatgpt" target="_blank">Visual ChatGPT</a> (the 1st multimodal AI agent, 34k+ GitHub⭐, 900+ Citations📑 )<br />
-              • <a href="https://github.com/Wang-Xiaodong1899/Awesome-Multimodal-Large-Language-Models" target="_blank">Awesome-Multimodal-Large-Language-Models</a> (150+ GitHub⭐)<br />
-            </p>
-            <p>
-              If you see opportunities for collaboration, please feel free to email me — I'd love to have a coffee chat.
-            </p>
-          </div>
-        </div>
+        <p>If you see opportunities for collaboration, please feel free to <a href="mailto:wangxd220@gmail.com">email me</a> — I'd love to have a coffee chat.</p>
       </section>
+      <section class="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Featured projects</h2>
+        <a href="https://github.com/Wang-Xiaodong1899/Open-R1-Video" target="_blank" rel="noopener noreferrer">
+          <span class="project-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span>
+          <span><b>Open-R1-Video</b><small>The 1st open-source R1-like Video-LLM</small><em><svg class="icon"><use href="#star"/></svg>370+ GitHub stars</em></span><svg class="icon"><use href="#out"/></svg>
+        </a>
+        <a href="https://github.com/microsoft/visual-chatgpt" target="_blank" rel="noopener noreferrer">
+          <span class="project-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4z"/><path d="m6 14 4-5 3 3 2-2 3 4M16 7h.1"/></svg></span>
+          <span><b>Visual ChatGPT</b><small>The 1st multimodal AI agent</small><em><svg class="icon"><use href="#star"/></svg>34k+ GitHub stars · 1,200+ citations</em></span><svg class="icon"><use href="#out"/></svg>
+        </a>
+        <a href="https://github.com/Wang-Xiaodong1899/Awesome-Multimodal-Large-Language-Models" target="_blank" rel="noopener noreferrer">
+          <span class="project-icon"><svg class="icon" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
+          <span><b>Awesome-Multimodal-Large-Language-Models</b><em><svg class="icon"><use href="#star"/></svg>150+ GitHub stars</em></span><svg class="icon"><use href="#out"/></svg>
+        </a>
+      </section>
+    </div>
+    <section id="publications" class="block">
+      <h2>Selected publications</h2>
+      <p class="pub-note">For the full list, see my <a href="https://scholar.google.com/citations?user=BEI2qi8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>. <span id="citations-updated">Citation counts updated Dec 19, 2026.</span></p>
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter papers by authorship or topic">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="first-author" aria-pressed="false">First author</button>
+          <button data-filter="understanding" aria-pressed="false">Multimodal understanding</button>
+          <button data-filter="world" aria-pressed="false">World models</button>
+          <button data-filter="generation" aria-pressed="false">Visual generation</button>
+          <button data-filter="other" aria-pressed="false">Other</button>
+        </div>
+        <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" aria-label="Search publications" placeholder="Search papers"></label>
+      </div>
+      <p id="result" role="status"></p>
+      <ol class="pub-list">
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:hMod-77fHWUC">
+            <div class="badge">ICLR 2027 · CCF A</div>
+            <div class="pub-title">
+              Self-Bootstrapped Multimodal Embeddings for Robust Text-to-Multimodal Retrieval
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Liangsheng Xu, Junwu Du, Haijun Wu, Peixi Peng✉️
+            </div>
+            <div class="pub-venue">ICLR 2027 · Accepted</div>
+            <div class="pub-links">
+              <a href="https://openreview.net/forum?id=UUfeq4Fj92" target="_blank" rel="noopener noreferrer">OpenReview</a>
+            </div>
+          </li>
 
-      <section id="research">
-        <h2><span class="emoji">🎓</span>Education &amp; Experiences</h2>
-        <div class="two-col">
-          <div>
-            <h3 style="font-size:14px; margin:2px 0 6px;">Education</h3>
+          <li class="pub-item" data-topic="world" data-scholar-id="BEI2qi8AAAAJ:JV2RwH3_ST0C">
+            <div class="badge">Ongoing Project</div>
+            <div class="pub-title">
+              SimForcing: Distilling Simulation Motion Priors into Real-Domain Robot World Models
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, et al, Peixi Peng✉️
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2610.06598" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a href="https://github.com/Wang-Xiaodong1899/SimForcing" target="_blank" rel="noopener noreferrer">Code</a>
+              <a href="https://wang-xiaodong1899.github.io/SimForcing/" target="_blank" rel="noopener noreferrer">Project page</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=4884606004614094344" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="2 Google Scholar citations for SimForcing: Distilling Simulation Motion Priors into Real-Domain Robot World Models">Citations: 2</a>
+            </div>
+          </li>
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:_Qo2XoVZTnwC">
+            <div class="badge">Ongoing Project</div>
+            <div class="pub-title">
+              SLTR-Video: Efficient Video Reinforcement Learning with Short- and Long-Term Rewards
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Peixi Peng✉️
+            </div>
+            <div class="pub-links">
+              <a href="assets/SLTR-Video.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3A_Qo2XoVZTnwC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="0 Google Scholar citations for SLTR-Video: Efficient Video Reinforcement Learning with Short- and Long-Term Rewards">Citations: 0</a>
+            </div>
+          </li>
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:TQgYirikUcIC">
+            <div class="badge">CVPR 2026 · CCF A</div>
+            <div class="pub-title">
+              Incentivizing Versatile Video Reasoning in MLLMs via Data-Efficient Reinforcement Learning
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Zhirong Wu, Langling Huang, Yuxi Zheng, Peixi Peng✉️
+            </div>
+            <div class="pub-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Incentivizing_Versatile_Video_Reasoning_in_MLLMs_via_Data-Efficient_Reinforcement_Learning_CVPR_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=13310766576414474850" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="3 Google Scholar citations for Incentivizing Versatile Video Reasoning in MLLMs via Data-Efficient Reinforcement Learning">Citations: 3</a>
+            </div>
+          </li>
 
-            <div class="edu-item">
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:j3f4tGmQtD8C">
+            <div class="badge">CVPR 2026 · CCF A (Findings)</div>
+            <div class="pub-title">
+              LeanPO: Lean Preference Optimization for Likelihood Alignment in Video-LLMs
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Jinfa Huang, Li Yuan, Yonghong Tian, Peixi Peng✉️
+            </div>
+            <div class="pub-venue">
+              CVPR 2026 Findings
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2506.05260" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=3661075090887143932" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="3 Google Scholar citations for LeanPO: Lean Preference Optimization for Likelihood Alignment in Video-LLMs">Citations: 3</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:R3hNpaxXUhUC">
+            <div class="badge">ICLR 2026 · CCF A</div>
+            <div class="pub-title">
+              A Training-Free Framework for Long Video Understanding via Video-Query-Options Similarity
+            </div>
+            <div class="pub-authors">
+              Zhirong Wu, <strong><u>Xiaodong Wang</u></strong>, Langling Huang, Teng Xu, Peixi Peng✉️
+            </div>
+            <div class="pub-links">
+              <a href="https://openreview.net/forum?id=hfMfYMoRLk" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=4251277335083254482" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="9 Google Scholar citations for A Training-Free Framework for Long Video Understanding via Video-Query-Options Similarity">Citations: 9</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:4JMBOYKVnBMC">
+            <div class="badge">AAAI 2026 · CCF A</div>
+            <div class="pub-title">
+              LiViBench: An Omnimodal Benchmark for Interactive Livestream Video Understanding
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Langling Huang, Zhirong Wu, Xu Zhao, Teng Xu, Xuhong Xia, Peixi Peng✉️
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2601.15016" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=13969276069395525781" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="10 Google Scholar citations for LiViBench: An Omnimodal Benchmark for Interactive Livestream Video Understanding">Citations: 10</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="world" data-scholar-id="BEI2qi8AAAAJ:RHpTSmoSYBkC">
+            <div class="badge">AAAI 2026 · CCF A</div>
+            <div class="pub-title">
+              LongDWM: Cross-Granularity Distillation for Building a Long-Term Driving World Model
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Zhirong Wu, Peixi Peng✉️
+            </div>
+            <div class="pub-links">
+              <a href="https://github.com/Wang-Xiaodong1899/AAAI26/blob/main/AAAI26_LongDWM.pdf" target="_blank" rel="noopener noreferrer">AAAI-version</a>
+              <a href="https://arxiv.org/abs/2506.01546" target="_blank" rel="noopener noreferrer">ArXiv-version</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=9942879161474260998,1030018283122536773" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026 · Includes citations that Scholar marks as potentially unmatched" aria-label="24 Google Scholar citations for LongDWM: Cross-Granularity Distillation for Building a Long-Term Driving World Model">Citations: 24</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="world" data-scholar-id="BEI2qi8AAAAJ:7PzlFSSx8tAC">
+            <div class="badge">Preprint</div>
+            <div class="pub-title">
+              ProphetDWM: A Driving World Model for Rolling Out Future Actions and Videos
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Peixi Peng✉️
+            </div>
+            <div class="pub-venue">
+              ArXiv 2025.05
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2505.18650" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=9042913056464292795" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="18 Google Scholar citations for ProphetDWM: A Driving World Model for Rolling Out Future Actions and Videos">Citations: 18</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="generation" data-scholar-id="BEI2qi8AAAAJ:L8Ckcad2t8MC">
+            <div class="badge">IJCAI 2023 · CCF A</div>
+            <div class="pub-title">
+              Learning 3D Photography Videos via Self-supervised Diffusion on Single Images (NUWA-3D)
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Chenfei Wu, Shengming Yin, Minheng Ni, Jianfeng Wang,
+              Linjie Li, Zhengyuan Yang, Fan Yang, Lijuan Wang, Zicheng Liu, Yuejian Fang, Nan Duan
+            </div>
+            <div class="pub-venue">
+              The 32nd International Joint Conference on Artificial Intelligence (IJCAI'23), 2023
+            </div>
+            <div class="pub-links">
+              <a href="https://www.ijcai.org/proceedings/2023/167" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a href="assets/IJCAI23_supple.pdf" target="_blank" rel="noopener noreferrer">Supplement</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=13218258669988466578" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="11 Google Scholar citations for Learning 3D Photography Videos via Self-supervised Diffusion on Single Images (NUWA-3D)">Citations: 11</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="understanding generation" data-scholar-id="BEI2qi8AAAAJ:KlAtU1dfN6UC">
+            <div class="badge">Preprint</div>
+            <div class="pub-title">
+              Visual ChatGPT: Talking, Drawing and Editing with Visual Foundation Models
+            </div>
+            <div class="pub-authors">
+              Chenfei Wu, Shengming Yin, Weizhen Qi, <strong><u>Xiaodong Wang</u></strong>, Zecheng Tang, Nan Duan
+            </div>
+            <div class="pub-venue">
+              Preprint, March 2023
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2303.04671" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <a href="https://github.com/microsoft/TaskMatrix" target="_blank" rel="noopener noreferrer">GitHub (34k⭐)</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=12904396268488665001,17251463799877978119,4132741375083615179,2972718519928208167" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="1,201 Google Scholar citations for Visual ChatGPT: Talking, Drawing and Editing with Visual Foundation Models">Citations: 1,201</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="understanding" data-scholar-id="BEI2qi8AAAAJ:mB3voiENLucC">
+            <div class="badge">Preprint</div>
+            <div class="pub-title">
+              Reinforcement Learning for Versatile Video Reasoning Capabilities in Base Multimodal LLMs
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Zhirong Wu, Langling Huang, Yuxi Zheng, Jinfa Huang, Peixi Peng✉️
+            </div>
+            <div class="pub-venue">
+              OpenReview 2025.11
+            </div>
+            <div class="pub-links">
+              <a href="https://openreview.net/forum?id=b3mk8XrH9N" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3AmB3voiENLucC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="0 Google Scholar citations for Reinforcement Learning for Versatile Video Reasoning Capabilities in Base Multimodal LLMs">Citations: 0</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="generation" data-scholar-id="BEI2qi8AAAAJ:ULOm3_A8WrAC">
+            <div class="badge">ICME 2024 Oral · CCF B</div>
+            <div class="pub-title">
+              Enhancing Zero-shot 3D Photography via Mesh-represented Image Inpainting
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang*</u></strong>✉️, Yuejian Fang*
+            </div>
+            <div class="pub-venue">
+              2024 IEEE International Conference on Multimedia and Expo (ICME)
+            </div>
+            <div class="pub-links">
+              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3AULOm3_A8WrAC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="0 Google Scholar citations for Enhancing Zero-shot 3D Photography via Mesh-represented Image Inpainting">Citations: 0</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="other" data-scholar-id="BEI2qi8AAAAJ:hqOjcs7Dif8C">
+            <div class="badge">ICASSP 2024 · CCF B</div>
+            <div class="pub-title">
+              Learning Invariant Representation with Consistency and Diversity for Semi-supervised Source Hypothesis Transfer
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Junbao Zhuo, Shuhao Cui, Shuhui Wang, Yuejian Fang
+            </div>
+            <div class="pub-venue">
+              IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2024
+            </div>
+            <div class="pub-links">
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=5971616729303531825" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="10 Google Scholar citations for Learning Invariant Representation with Consistency and Diversity for Semi-supervised Source Hypothesis Transfer">Citations: 10</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="generation" data-scholar-id="BEI2qi8AAAAJ:UebtZRa9Y70C">
+            <div class="badge">AAAI 2024 · CCF A</div>
+            <div class="pub-title">
+              ORES: Open-vocabulary Responsible Visual Synthesis
+            </div>
+            <div class="pub-authors">
+              Minheng Ni, Chenfei Wu, <strong><u>Xiaodong Wang</u></strong>, Shengming Yin, Lijuan Wang, Zicheng Liu, Nan Duan
+            </div>
+            <div class="pub-venue">
+              AAAI Conference on Artificial Intelligence, 2024
+            </div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2308.13785" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a href="https://github.com/kodenii/ores" target="_blank" rel="noopener noreferrer">Code</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=16590508595330168223" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="24 Google Scholar citations for ORES: Open-vocabulary Responsible Visual Synthesis">Citations: 24</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="generation" data-scholar-id="BEI2qi8AAAAJ:LkGwnXOMwfcC">
+            <div class="badge">ACL 2023 · Oral · CCF A</div>
+            <div class="pub-title">
+              NUWA-XL: Diffusion over Diffusion for eXtremely Long Video Generation
+            </div>
+            <div class="pub-authors">
+              Shengming Yin, Chenfei Wu, Huan Yang, Jianfeng Wang, <strong><u>Xiaodong Wang</u></strong>,
+              Minheng Ni, Zhengyuan Yang, Linjie Li, Shuguang Liu, Fan Yang, Jianlong Fu, Gong Ming,
+              Lijuan Wang, Zicheng Liu, Houqiang Li, Nan Duan
+            </div>
+            <div class="pub-venue">
+              The 61st Annual Meeting of the Association for Computational Linguistics (ACL'23), Oral
+            </div>
+            <div class="pub-links">
+              <a href="https://aclanthology.org/2023.acl-long.73/" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a href="https://msra-nuwa.azurewebsites.net/#/" target="_blank" rel="noopener noreferrer">Project page</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=7392551590540418051" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="242 Google Scholar citations for NUWA-XL: Diffusion over Diffusion for eXtremely Long Video Generation">Citations: 242</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="other" data-scholar-id="BEI2qi8AAAAJ:eQOLeE2rZwMC">
+            <div class="badge">ACCV 2022 · CCF C</div>
+            <div class="pub-title">
+              Revisiting Unsupervised Domain Adaptation Models: a Smoothness Perspective
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Junbao Zhuo, Mengru Zhang, Shuhui Wang, Yuejian Fang
+            </div>
+            <div class="pub-venue">
+              The 16th Asian Conference on Computer Vision (ACCV'22), 2022
+            </div>
+            <div class="pub-links">
+              <a href="https://openaccess.thecvf.com/content/ACCV2022/html/Wang_Revisiting_Unsupervised_Domain_Adaptation_Models_a_Smoothness_Perspective_ACCV_2022_paper.html" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a href="https://github.com/Wang-Xiaodong1899/LeCo_UDA" target="_blank" rel="noopener noreferrer">Code</a>
+              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=9797197490471299596" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="11 Google Scholar citations for Revisiting Unsupervised Domain Adaptation Models: a Smoothness Perspective">Citations: 11</a>
+            </div>
+          </li>
+
+          <li class="pub-item" data-topic="other" data-scholar-id="BEI2qi8AAAAJ:9yKSN-GCB0IC">
+            <div class="badge">PRCV 2020 · CCF C</div>
+            <div class="pub-title">
+              Background Cleaning and Direction Weight in Salient Object Detection
+            </div>
+            <div class="pub-authors">
+              <strong><u>Xiaodong Wang</u></strong>, Xiaoming Huang
+            </div>
+            <div class="pub-venue">
+              Chinese Conference on Pattern Recognition and Computer Vision (PRCV'20), 2020
+            </div>
+            <div class="pub-links">
+              <a href="https://link.springer.com/chapter/10.1007/978-3-030-60633-6_58" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3A9yKSN-GCB0IC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 19, 2026" aria-label="0 Google Scholar citations for Background Cleaning and Direction Weight in Salient Object Detection">Citations: 0</a>
+            </div>
+          </li>
+        </ol>
+    </section>
+    <section class="block career" id="experience" aria-label="Education and experience">
+      <div id="education">
+        <h2>Education</h2>
+        <div class="edu-item">
               <div class="edu-logo">
                 <img src="assets/imgs/pku.png" alt="Peking University logo" />
               </div>
@@ -699,23 +819,10 @@
                 <div class="date">Sep 2021 – Jul 2024</div>
               </div>
             </div>
-
-            <!-- <div class="edu-item">
-              <div class="edu-logo">
-                <img src="assets/imgs/bistu.jpg" alt="BISTU logo" />
-              </div>
-              <div class="edu-main">
-                <div class="title">Beijing Information Science and Technology University</div>
-                <div class="meta">B.S. in Data Science</div>
-                <div class="meta">Beijing, China · GPA: 4.43 / 5.00 · Rank: 1 / 32</div>
-                <div class="date">Sep 2017 – Jul 2021</div>
-              </div>
-            </div> -->
-          </div>
-
-          <div id="experience">
-            <h3 style="font-size:14px; margin:2px 0 6px;">Professional Experiences</h3>
-            <div class="exp-item">
+      </div>
+      <div>
+        <h2>Experience</h2>
+        <div class="exp-item">
               <div class="exp-logo">
                 <img src="assets/imgs/tencent.png" alt="tencent logo" />
               </div>
@@ -745,7 +852,7 @@
               <div class="exp-main">
                 <div class="title">SenseTime</div>
                 <div class="meta">
-                  Research Intern, <a href="https://github.com/SenseTime-FVG" target="_blank">SenseTime-FVG</a><br />
+                  Research Intern, <a href="https://github.com/SenseTime-FVG" target="_blank" rel="noopener noreferrer">SenseTime-FVG</a><br />
                 </div>
                 <div class="date">Jan 2024 – Aug 2024 · Beijing, China</div>
               </div>
@@ -759,8 +866,8 @@
                 <div class="title">Microsoft Research Asia (MSRA)</div>
                 <div class="meta">
                   Research Intern, Natural Language Computing Group<br />
-                  Supervised by <a href="https://chenfei-wu.github.io/" target="_blank">Chenfei Wu</a> &amp; 
-                  <a href="https://nanduan.github.io/" target="_blank">Nan Duan</a>
+                  Supervised by <a href="https://chenfei-wu.github.io/" target="_blank" rel="noopener noreferrer">Chenfei Wu</a> &amp;
+                  <a href="https://nanduan.github.io/" target="_blank" rel="noopener noreferrer">Nan Duan</a>
                 </div>
                 <div class="date">May 2022 – Nov 2023 · Beijing, China</div>
               </div>
@@ -776,339 +883,10 @@
                 <div class="date">Jun 2021 – Sep 2021 · Beijing, China</div>
               </div>
             </div>
-
-          </div>
-        </div>
-      </section>
-
-      <section id="publications">
-        <h2><span class="emoji">📝</span>Selected Publications</h2>
-        <p class="pub-note">
-          For the full list, see my <a href="https://scholar.google.com/citations?user=BEI2qi8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
-          <span id="citations-updated">Citation counts updated Dec 2, 2026.</span>
-        </p>
-
-        <ol class="pub-list">
-          <li class="pub-item">
-            <div class="pub-title">
-              Self-Bootstrapped Multimodal Embeddings for Robust Text-to-Multimodal Retrieval
-              <span class="badge">ICLR 2027 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Liangsheng Xu, Junwu Du, Haijun Wu, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">ICLR 2027 · Accepted</div>
-            <div class="pub-links">
-              <a href="https://openreview.net/forum?id=UUfeq4Fj92" target="_blank" rel="noopener noreferrer">OpenReview</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:JV2RwH3_ST0C">
-            <div class="pub-title">
-              SimForcing: Distilling Simulation Motion Priors into Real-Domain Robot World Models
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, et al, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              Ongoing Project
-            </div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2610.06598" target="_blank" rel="noopener noreferrer">PDF</a>
-              <a href="https://github.com/Wang-Xiaodong1899/SimForcing" target="_blank" rel="noopener noreferrer">Code</a>
-              <a href="https://wang-xiaodong1899.github.io/SimForcing/" target="_blank" rel="noopener noreferrer">Project page</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=4884606004614094344" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="2 Google Scholar citations for SimForcing: Distilling Simulation Motion Priors into Real-Domain Robot World Models">Citations: 2</a>
-            </div>
-          </li>
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:_Qo2XoVZTnwC">
-            <div class="pub-title">
-              SLTR-Video: Efficient Video Reinforcement Learning with Short- and Long-Term Rewards
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              Ongoing Project
-            </div>
-            <div class="pub-links">
-              <a href="assets/SLTR-Video.pdf" target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3A_Qo2XoVZTnwC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="0 Google Scholar citations for SLTR-Video: Efficient Video Reinforcement Learning with Short- and Long-Term Rewards">Citations: 0</a>
-            </div>
-          </li>
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:TQgYirikUcIC">
-            <div class="pub-title">
-              Incentivizing Versatile Video Reasoning in MLLMs via Data-Efficient Reinforcement Learning
-              <span class="badge">CVPR 2026 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Zhirong Wu, Langling Huang, Yuxi Zheng, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              CVPR 2026
-            </div>
-            <div class="pub-links">
-              <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Incentivizing_Versatile_Video_Reasoning_in_MLLMs_via_Data-Efficient_Reinforcement_Learning_CVPR_2026_paper.pdf" target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=13310766576414474850" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="3 Google Scholar citations for Incentivizing Versatile Video Reasoning in MLLMs via Data-Efficient Reinforcement Learning">Citations: 3</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:j3f4tGmQtD8C">
-            <div class="pub-title">
-              LeanPO: Lean Preference Optimization for Likelihood Alignment in Video-LLMs
-              <span class="badge">CVPR 2026 · CCF A (Findings) </span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Jinfa Huang, Li Yuan, Yonghong Tian, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              CVPR 2026 Findings
-            </div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2506.05260" target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=3661075090887143932" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="3 Google Scholar citations for LeanPO: Lean Preference Optimization for Likelihood Alignment in Video-LLMs">Citations: 3</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:R3hNpaxXUhUC">
-            <div class="pub-title">
-              A Training-Free Framework for Long Video Understanding via Video-Query-Options Similarity
-              <span class="badge">ICLR 2026 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              Zhirong Wu, <strong><u>Xiaodong Wang</u></strong>, Langling Huang, Teng Xu, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              ICLR 2026
-            </div>
-            <div class="pub-links">
-              <a href="https://openreview.net/forum?id=hfMfYMoRLk" target="_blank" rel="noopener noreferrer">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=4251277335083254482" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="9 Google Scholar citations for A Training-Free Framework for Long Video Understanding via Video-Query-Options Similarity">Citations: 9</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:4JMBOYKVnBMC">
-            <div class="pub-title">
-              LiViBench: An Omnimodal Benchmark for Interactive Livestream Video Understanding
-              <span class="badge">AAAI 2026 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Langling Huang, Zhirong Wu, Xu Zhao, Teng Xu, Xuhong Xia, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              AAAI 2026
-            </div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2601.15016" target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=13969276069395525781" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="9 Google Scholar citations for LiViBench: An Omnimodal Benchmark for Interactive Livestream Video Understanding">Citations: 9</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:RHpTSmoSYBkC">
-            <div class="pub-title">
-              LongDWM: Cross-Granularity Distillation for Building a Long-Term Driving World Model
-              <span class="badge">AAAI 2026 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Zhirong Wu, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              AAAI 2026
-            </div>
-            <div class="pub-links">
-              <a href="https://github.com/Wang-Xiaodong1899/AAAI26/blob/main/AAAI26_LongDWM.pdf" target="_blank">AAAI-version</a>
-              <a href="https://arxiv.org/abs/2506.01546" target="_blank">ArXiv-version</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=9942879161474260998,1030018283122536773" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026 · Includes citations that Scholar marks as potentially unmatched" aria-label="24 Google Scholar citations for LongDWM: Cross-Granularity Distillation for Building a Long-Term Driving World Model">Citations: 24</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:7PzlFSSx8tAC">
-            <div class="pub-title">
-              ProphetDWM: A Driving World Model for Rolling Out Future Actions and Videos
-              <span class="badge">Preprint</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              ArXiv 2025.05
-            </div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2505.18650" target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=9042913056464292795" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="18 Google Scholar citations for ProphetDWM: A Driving World Model for Rolling Out Future Actions and Videos">Citations: 18</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:L8Ckcad2t8MC">
-            <div class="pub-title">
-              Learning 3D Photography Videos via Self-supervised Diffusion on Single Images (NUWA-3D)
-              <span class="badge">IJCAI 2023 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Chenfei Wu, Shengming Yin, Minheng Ni, Jianfeng Wang,
-              Linjie Li, Zhengyuan Yang, Fan Yang, Lijuan Wang, Zicheng Liu, Yuejian Fang, Nan Duan
-            </div>
-            <div class="pub-venue">
-              The 32nd International Joint Conference on Artificial Intelligence (IJCAI'23), 2023
-            </div>
-            <div class="pub-links">
-              <a href="https://www.ijcai.org/proceedings/2023/167" target="_blank">PDF</a>
-              <a href="assets/IJCAI23_supple.pdf" target="_blank">Supplement</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=13218258669988466578" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="11 Google Scholar citations for Learning 3D Photography Videos via Self-supervised Diffusion on Single Images (NUWA-3D)">Citations: 11</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:KlAtU1dfN6UC">
-            <div class="pub-title">
-              Visual ChatGPT: Talking, Drawing and Editing with Visual Foundation Models
-              <span class="badge">Preprint</span>
-            </div>
-            <div class="pub-authors">
-              Chenfei Wu, Shengming Yin, Weizhen Qi, <strong><u>Xiaodong Wang</u></strong>, Zecheng Tang, Nan Duan
-            </div>
-            <div class="pub-venue">
-              Preprint, March 2023
-            </div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2303.04671" target="_blank">arXiv</a>
-              <a href="https://github.com/microsoft/TaskMatrix" target="_blank">GitHub (34k⭐)</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=12904396268488665001,17251463799877978119,4132741375083615179,2972718519928208167" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="1,188 Google Scholar citations for Visual ChatGPT: Talking, Drawing and Editing with Visual Foundation Models">Citations: 1,188</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:mB3voiENLucC">
-            <div class="pub-title">
-              Reinforcement Learning for Versatile Video Reasoning Capabilities in Base Multimodal LLMs
-              <span class="badge">Preprint</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Zhirong Wu, Langling Huang, Yuxi Zheng, Jinfa Huang, Peixi Peng✉️
-            </div>
-            <div class="pub-venue">
-              OpenReview 2025.11
-            </div>
-            <div class="pub-links">
-              <a href="https://openreview.net/forum?id=b3mk8XrH9N" target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3AmB3voiENLucC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="0 Google Scholar citations for Reinforcement Learning for Versatile Video Reasoning Capabilities in Base Multimodal LLMs">Citations: 0</a>
-            </div>
-          </li>
-          
-
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:ULOm3_A8WrAC">
-            <div class="pub-title">
-              Enhancing Zero-shot 3D Photography via Mesh-represented Image Inpainting
-              <span class="badge">ICME 2024 Oral · CCF B</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang*</u></strong>✉️, Yuejian Fang*
-            </div>
-            <div class="pub-venue">
-              2024 IEEE International Conference on Multimedia and Expo (ICME)
-            </div>
-            <div class="pub-links">
-              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3AULOm3_A8WrAC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="0 Google Scholar citations for Enhancing Zero-shot 3D Photography via Mesh-represented Image Inpainting">Citations: 0</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:hqOjcs7Dif8C">
-            <div class="pub-title">
-              Learning Invariant Representation with Consistency and Diversity for Semi-supervised Source Hypothesis Transfer
-              <span class="badge">ICASSP 2024 · CCF B</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Junbao Zhuo, Shuhao Cui, Shuhui Wang, Yuejian Fang
-            </div>
-            <div class="pub-venue">
-              IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2024
-            </div>
-            <div class="pub-links">
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=5971616729303531825" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="10 Google Scholar citations for Learning Invariant Representation with Consistency and Diversity for Semi-supervised Source Hypothesis Transfer">Citations: 10</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:UebtZRa9Y70C">
-            <div class="pub-title">
-              ORES: Open-vocabulary Responsible Visual Synthesis
-              <span class="badge">AAAI 2024 · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              Minheng Ni, Chenfei Wu, <strong><u>Xiaodong Wang</u></strong>, Shengming Yin, Lijuan Wang, Zicheng Liu, Nan Duan
-            </div>
-            <div class="pub-venue">
-              AAAI Conference on Artificial Intelligence, 2024
-            </div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2308.13785" target="_blank">PDF</a>
-              <a href="https://github.com/kodenii/ores" target="_blank">Code</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=16590508595330168223" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="24 Google Scholar citations for ORES: Open-vocabulary Responsible Visual Synthesis">Citations: 24</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:LkGwnXOMwfcC">
-            <div class="pub-title">
-              NUWA-XL: Diffusion over Diffusion for eXtremely Long Video Generation
-              <span class="badge">ACL 2023 · Oral · CCF A</span>
-            </div>
-            <div class="pub-authors">
-              Shengming Yin, Chenfei Wu, Huan Yang, Jianfeng Wang, <strong><u>Xiaodong Wang</u></strong>,
-              Minheng Ni, Zhengyuan Yang, Linjie Li, Shuguang Liu, Fan Yang, Jianlong Fu, Gong Ming,
-              Lijuan Wang, Zicheng Liu, Houqiang Li, Nan Duan
-            </div>
-            <div class="pub-venue">
-              The 61st Annual Meeting of the Association for Computational Linguistics (ACL'23), Oral
-            </div>
-            <div class="pub-links">
-              <a href="https://aclanthology.org/2023.acl-long.73/" target="_blank">PDF</a>
-              <a href="https://msra-nuwa.azurewebsites.net/#/" target="_blank">Project page</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=7392551590540418051" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="237 Google Scholar citations for NUWA-XL: Diffusion over Diffusion for eXtremely Long Video Generation">Citations: 237</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:eQOLeE2rZwMC">
-            <div class="pub-title">
-              Revisiting Unsupervised Domain Adaptation Models: a Smoothness Perspective
-              <span class="badge">ACCV 2022 · CCF C</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Junbao Zhuo, Mengru Zhang, Shuhui Wang, Yuejian Fang
-            </div>
-            <div class="pub-venue">
-              The 16th Asian Conference on Computer Vision (ACCV'22), 2022
-            </div>
-            <div class="pub-links">
-              <a href="https://openaccess.thecvf.com/content/ACCV2022/html/Wang_Revisiting_Unsupervised_Domain_Adaptation_Models_a_Smoothness_Perspective_ACCV_2022_paper.html" target="_blank">PDF</a>
-              <a href="https://github.com/Wang-Xiaodong1899/LeCo_UDA" target="_blank">Code</a>
-              <a class="citation-link" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=9797197490471299596" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="11 Google Scholar citations for Revisiting Unsupervised Domain Adaptation Models: a Smoothness Perspective">Citations: 11</a>
-            </div>
-          </li>
-
-          <li class="pub-item" data-scholar-id="BEI2qi8AAAAJ:9yKSN-GCB0IC">
-            <div class="pub-title">
-              Background Cleaning and Direction Weight in Salient Object Detection
-              <span class="badge">PRCV 2020 · CCF C</span>
-            </div>
-            <div class="pub-authors">
-              <strong><u>Xiaodong Wang</u></strong>, Xiaoming Huang
-            </div>
-            <div class="pub-venue">
-              Chinese Conference on Pattern Recognition and Computer Vision (PRCV'20), 2020
-            </div>
-            <div class="pub-links">
-              <a href="https://link.springer.com/chapter/10.1007/978-3-030-60633-6_58
-        
-        
-        
-        
-        
-        " target="_blank">PDF</a>
-              <a class="citation-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=BEI2qi8AAAAJ&amp;citation_for_view=BEI2qi8AAAAJ%3A9yKSN-GCB0IC" target="_blank" rel="noopener noreferrer" title="Google Scholar · Updated Dec 2, 2026" aria-label="0 Google Scholar citations for Background Cleaning and Direction Weight in Salient Object Detection">Citations: 0</a>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section id="awards">
-        <h2><span class="emoji">🏅</span>Awards</h2>
+      </div>
+    </section>
+    <div class="block honors">
+      <section id="awards"><h2>Awards</h2>
         <ul class="award-list">
           <li>
             <span>MSRA Stars of Tomorrow (Award of Excellent Intern)</span>
@@ -1132,20 +910,330 @@
           </li>
         </ul>
       </section>
+      <section id="service"><h2>Service</h2><h3>Reviewer</h3><p>NeurIPS, ICML, ICLR, CVPR, AAAI</p></section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Xiaodong Wang · Hosted on GitHub Pages</span><a href="#top">Back to top ↑</a></footer>
+  <script>
+    (() => {
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => [...document.querySelectorAll(selector)];
+      const root = document.documentElement;
+      const theme = $('#theme');
+      function showTheme() {
+        const dark = root.dataset.theme === 'dark';
+        theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+        theme.title = 'Switch to ' + (dark ? 'light' : 'dark') + ' mode';
+        theme.setAttribute('aria-label', theme.title);
+      }
+      theme.onclick = () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('xdw-theme', root.dataset.theme); } catch {}
+        showTheme();
+      };
+      showTheme();
 
-      <section id="service">
-        <h2><span class="emoji">🤝</span>Service</h2>
-        <p><strong>Reviewer</strong></p>
-        <ul>
-          <li>NeurIPS, ICML, ICLR, CVPR, AAAI</li>
-        </ul>
-      </section>
-    </main>
+      const menu = $('#menu'), nav = $('#navigation'), email = $('.email');
+      function expandMenu(open) {
+        nav.classList.toggle('open', open);
+        menu.setAttribute('aria-expanded', String(open));
+      }
+      menu.onclick = () => expandMenu(!nav.classList.contains('open'));
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target)) expandMenu(false);
+        if (!email.contains(event.target)) email.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (email.open) { email.open = false; email.querySelector('summary').focus(); }
+        if (nav.classList.contains('open')) { expandMenu(false); menu.focus(); }
+      });
+      $$('.addresses button').forEach(button => {
+        button.onclick = async () => {
+          const status = $('.addresses [role=status]');
+          const address = button.previousElementSibling;
+          try {
+            await navigator.clipboard.writeText(address.textContent);
+            status.textContent = 'Copied ' + address.textContent;
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(address);
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+            status.textContent = 'Address selected. Copy it with your keyboard.';
+          }
+          setTimeout(() => { status.textContent = ''; }, 2800);
+        };
+      });
+      const anchors = $$('nav a');
+      const sections = anchors.map(a => $(a.hash));
+      function trackSection() {
+        const nearEnd = window.scrollY + innerHeight >= root.scrollHeight - 3;
+        let current = 0;
+        sections.forEach((section, i) => {
+          if (section.getBoundingClientRect().top <= 125) current = i;
+        });
+        if (nearEnd) current = location.hash === '#service' ? anchors.length - 1 : anchors.length - 2;
+        anchors.forEach((anchor, i) => {
+          if (i === current) anchor.setAttribute('aria-current','location');
+          else anchor.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('scroll',trackSection,{passive:true});
+      window.addEventListener('hashchange',trackSection);
+      trackSection();
 
-    <footer>
-      Last updated by Xiaodong Wang · Hosted on GitHub Pages
-    </footer>
-  </div>
-  <script src="assets/scholar-citations.js" defer></script>
+      const input = $('.search input'), papers = $$('.pub-item');
+      const entries = papers.map(paper => {
+        const categories = (paper.dataset.topic || 'other').split(' ');
+        const authors = paper.querySelector('.pub-authors').textContent;
+        if (/^\s*Xiaodong\s+Wang\b/.test(authors)) categories.push('first-author');
+        const text = [...paper.querySelectorAll('.pub-title, .pub-authors, .badge, .pub-venue')]
+          .map(el => el.textContent.trim()).join(' ').toLowerCase().replace(/\s+/g,' ');
+        return {paper, categories, text};
+      });
+      let category = 'all';
+      function filter() {
+        const query = input.value.toLowerCase().trim().split(/\s+/);
+        let count = 0;
+        entries.forEach(({paper, categories, text}) => {
+          const matches = category === 'all' || categories.includes(category);
+          paper.hidden = !matches || !query.every(term => text.includes(term));
+          if (!paper.hidden) count++;
+        });
+        $('#result').textContent = count === papers.length ? '' : count ?
+          count + (count === 1 ? ' paper' : ' papers') : 'No papers found. Try a different filter or search term.';
+      }
+      input.oninput = filter;
+      $$('.filters button').forEach(button => {
+        button.onclick = () => {
+          category = button.dataset.filter;
+          $$('.filters button').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+          filter();
+        };
+      });
+
+      // The drawing uses one coordinate system for both the static and animated states.
+      const scene = $('#scene');
+      const {sin, cos, PI, exp} = Math;
+      const svg = (parent, type, attributes) => {
+        const el = document.createElementNS(scene.namespaceURI,type);
+        for (const [name,value] of Object.entries(attributes)) el.setAttribute(name,value);
+        parent.append(el);
+        return el;
+      };
+      const path = (group,d,attrs) => svg(group,'path',{d,...attrs});
+      const dot = (group,cx,cy,r,fill,opacity=1) => svg(group,'circle',{cx,cy,r,fill,opacity});
+      const point = (x,y) => x.toFixed(2) + ',' + y.toFixed(2);
+      const pulse = (el,attr,values,dur,begin) => svg(el,'animate',{
+        attributeName:attr,values,dur:dur+'s',begin:begin+'s',repeatCount:'indefinite'
+      });
+      const traveler = (group,d,fill,r,period,offset) => {
+        const ball = dot(group,0,0,r,fill);
+        ball.setAttribute('stroke','#ffffffb0');
+        ball.setAttribute('stroke-width','.8');
+        svg(ball,'animateMotion',{path:d,dur:period+'s',begin:-offset+'s',repeatCount:'indefinite'});
+      };
+      let seed = 9834;
+      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const dust = $('#stardust');
+      for (let i=0;i<390;i++) {
+        const x = 38 + random()*1004;
+        const y = 107 + (random()+random()-1)*108;
+        const color = x<540 ? '#4281f7' : '#01acac';
+        const star = dot(dust,x,y,random()*1.45+.35,color,.14+random()*.55);
+        if (i%11===0) pulse(star,'opacity','.08;.85;.08',2+random()*3,-random()*4);
+      }
+      [4,10,16,7,13,21,30,16,9,18,26,12,6,14,19,8,4].forEach((h,i) => {
+        const bar = path($('#sound'),'M'+(10+i*5)+' '+(20-h/2)+'v'+h,{class:'wave-bar'});
+        bar.style.animationDelay = -random()*2+'s';
+      });
+      // Paired streams carry scene context forward and feedback back to the inputs.
+      for (const [left,right,color] of [[283,382,'#487df6'],[698,787,'#0db5b3']]) {
+        for (const dir of [1,-1]) {
+          const x = dir === 1 ? left : right;
+          const end = dir === 1 ? right : left;
+          const y = 108 - dir*13;
+          const d = 'M'+x+' '+y+'H'+end;
+          path($('#links'),d,{stroke:color,'stroke-width':1.35,'stroke-dasharray':'3 4',opacity:.78});
+          path($('#links'),'M'+(end-dir*7)+' '+(y-4)+'l'+(dir*7)+' 4 '+(-dir*7)+' 4',{fill:'none',stroke:color,'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+          traveler($('#links'),d,color,2.9,2.6,dir === 1 ? .8 : 1.7);
+        }
+      }
+      // Offset strands follow a figure eight, twisting as they cross.
+      const strands = $('#ribbon');
+      function curve(s, phase=0, reverse=false) {
+        let d='';
+        for(let i=0;i<=120;i++) {
+          const t=(reverse?-1:1)*i*PI/60;
+          const dx=136*cos(t), dy=108*cos(2*t);
+          const twist=2*t+phase;
+          const width=s*(12+6*sin(twist))+(1-s*s)*7*cos(twist);
+          const offset=width/Math.hypot(dx,dy);
+          const x=540+136*sin(t)-dy*offset;
+          const y=107+54*sin(2*t)+dx*offset;
+          d+=(i?'L':'M')+point(x,y);
+        }
+        return d+'Z';
+      }
+      for (let i=0;i<=30;i++) {
+        const s=(i-15)/15;
+        const poses=Array.from({length:7},(_,j)=>curve(s,j*PI/3));
+        const strand=path(strands,poses[0],{
+          'stroke-width':i%5===0?1.45:.88,opacity:i%5===0 ? .94 : .5
+        });
+        pulse(strand,'d',poses.join(';'),11,0);
+        if(i%5===0) {
+          const gleam=path(strands,poses[0],{stroke:'white','stroke-dasharray':'26 400','stroke-width':1.6,opacity:.82});
+          pulse(gleam,'d',poses.join(';'),11,0);
+          pulse(gleam,'stroke-dashoffset','0;-852',8+i*.04,-i*.65);
+          traveler($('#runners'),curve(.35*s,0,i%10===0),i%10===0?'#12b7b4':'#3c63ed',3.6,10+i*.03,i*.54);
+        }
+      }
+      // Project a sampled height field into a wireframe landscape.
+      const terrain=$('#terrain');
+      const project=(u,v,height=1) => {
+        const hill=(x,y,a,b) => exp(-(((u-x)/a)**2+((v-y)/b)**2));
+        const h=(98*hill(.08,-.24,.34,.51)+51*hill(-.56,.08,.32,.39)+
+          49*hill(.58,-.04,.32,.42)+32*hill(.04,.59,.46,.28))*
+          (1+.06*sin(12*u+7*v)+.035*cos(19*v-4*u));
+        return [900+103*u-43*v,130+22*u+36*v-height*h];
+      };
+      const base=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>project(u,v,0));
+      for(const dy of [15,8,1]) {
+        path(terrain,'M'+base.map(([x,y])=>point(x,y+dy)).join('L')+'Z',{
+          fill:'#25d6bd', 'fill-opacity':.07,stroke:'#08a99e','stroke-width':1,opacity:.65
+        });
+      }
+      const N=44;
+      const row=(j,i)=>project(2*i/N-1,2*j/N-1);
+      for(let j=0;j<=N;j++) {
+        const edges = [], cross=[];
+        for(let i=0;i<=N;i++) {
+          edges.push(point(...row(j,i)));
+          if(j<N) cross.push('M'+point(...row(j,i))+'L'+point(...row(j+1,i)));
+        }
+        if(j<N) {
+          const next=edges.map((_,i)=>point(...row(j+1,N-i)));
+          path(terrain,'M'+edges.concat(next).join('L')+'Z',{fill:'url(#field)','fill-opacity':.82});
+          path(terrain,cross.join(''),{stroke:'#009e96','stroke-width':.75,opacity:.71});
+        }
+        path(terrain,'M'+edges.join('L'),{stroke:'#009789','stroke-width':j%4===0?1.24:.82,fill:'none',opacity:.81});
+      }
+      // A moving section of the surface highlights the predicted geometry.
+      const slices=Array.from({length:N+1},(_,j)=>
+        'M'+Array.from({length:N+1},(_,i)=>point(...row(j,i))).join('L'));
+      const scan=path(terrain,slices[0],{fill:'none',stroke:'#e4ffff','stroke-width':2});
+      pulse(scan,'d',slices.join(';'),5,0);
+      pulse(scan,'opacity','0;.95;.95;.95;0',5,0);
+      for(let i=0;i<230;i++){
+        const [x,y]=project(random()*2-1,random()*2-1);
+        dot(terrain,x,y-random()**2*53,random()*1.45+.32,'#00b8a7',.24+random()*.62);
+      }
+      for(const [u,v,h] of [[-.65,.38,39],[.09,-.23,19],[.62,.06,42],[.72,.69,31]]) {
+        const [x,y]=project(u,v);
+        path(terrain,'M'+point(x,y)+'v-'+h,{stroke:'#0eaaa1','stroke-width':1.3,'stroke-dasharray':'3 3'});
+        const beacon=dot(terrain,x,y-h,5,'#0ec6b5',.25);
+        pulse(beacon,'r','4;11;4',3,-2*u);
+        pulse(beacon,'opacity','.42;0;.42',3,-2*u);
+        dot(terrain,x,y-h,3.4,'#03aa9a').setAttribute('stroke','white');
+      }
+
+      const motion=$('#motion'), figure=$('#research');
+      const preference=matchMedia('(prefers-reduced-motion: reduce)');
+      let paused=preference.matches, visible=true;
+      function playback(){
+        const still=paused || !visible || document.hidden;
+        if(still) scene.pauseAnimations(); else scene.unpauseAnimations();
+        figure.classList.toggle('paused',still);
+        figure.classList.toggle('playing',!still);
+        motion.title=paused?'Play animation':'Pause animation';
+        motion.setAttribute('aria-label',motion.title);
+      }
+      motion.onclick=()=>{paused=!paused;playback();};
+      preference.addEventListener('change',()=>{paused=preference.matches;playback();});
+      document.addEventListener('visibilitychange',playback);
+      new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback();}).observe(figure);
+      playback();
+
+      // Keep the caption, selected dot and enlarged image tied to the same slide.
+      const strip = $('.photo-strip'), photos = $$('.photo-strip img');
+      const dots = $$('.photo-dot'), toggle = $('#photo-toggle');
+      const openPhoto = $('.photo-open'), viewer = $('#viewer');
+      let slide = 0, auto = !preference.matches, timer, inView = true;
+      function scheduleSlide() {
+        clearTimeout(timer);
+        if (auto && inView && !document.hidden && !viewer.open)
+          timer = setTimeout(() => showPhoto(1 - slide), 5000);
+      }
+      function showPhoto(index) {
+        slide = index;
+        strip.style.transform = 'translateX(' + (-100 * slide) + '%)';
+        const place = photos[slide].dataset.place;
+        $('.portrait figcaption span').textContent = place;
+        openPhoto.setAttribute('aria-label', 'Enlarge photo from ' + place);
+        dots.forEach((dot, i) => {
+          dot.setAttribute('aria-current', String(i === slide));
+          photos[i].setAttribute('aria-hidden', String(i !== slide));
+        });
+        scheduleSlide();
+      }
+      function setAuto(enabled) {
+        auto = enabled;
+        toggle.title = auto ? 'Pause slideshow' : 'Play slideshow';
+        toggle.setAttribute('aria-label', toggle.title);
+        toggle.querySelector('path').setAttribute('d', auto ?
+          'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3v18l14-9z');
+        scheduleSlide();
+      }
+      dots.forEach((dot, i) => dot.onclick = () => showPhoto(i));
+      toggle.onclick = () => setAuto(!auto);
+      preference.addEventListener('change', () => setAuto(!preference.matches));
+      document.addEventListener('visibilitychange', scheduleSlide);
+      openPhoto.onclick = () => {
+        const image = photos[slide];
+        viewer.querySelector('img').src = image.src;
+        viewer.querySelector('img').alt = image.alt;
+        $('#photo-location').textContent = image.dataset.place;
+        viewer.showModal();
+        scheduleSlide();
+      };
+      viewer.querySelector('button').onclick = () => viewer.close();
+      viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+      viewer.onclose = scheduleSlide;
+      let startX, startY;
+      openPhoto.addEventListener('touchstart', event => {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      }, {passive:true});
+      openPhoto.addEventListener('touchend', event => {
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
+          if (event.cancelable) event.preventDefault();
+          showPhoto(1 - slide);
+        }
+      });
+      function startGallery() {
+        $('.photo-controls').hidden = false;
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          scheduleSlide();
+        }).observe(strip.parentElement);
+        setAuto(!preference.matches);
+      }
+      if (photos[1].naturalWidth) startGallery();
+      else photos[1].addEventListener('load', startGallery, {once:true});
+    })();
+
+  </script>
+  <script>
+    // A locally opened file keeps the embedded counts. Pages can load the live snapshot.
+    if (location.protocol !== 'file:') {
+      const citations = document.createElement('script');
+      citations.src = 'assets/scholar-citations.js';
+      document.body.append(citations);
+    }
+  </script>
 </body>
 </html>
